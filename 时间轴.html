@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中法关系60年大事记</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #1a237e;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #5c6bc0;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .timeline-wrapper {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        #timeline-chart {
+            height: 300px;
+            width: 100%;
+        }
+        
+        .details-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        .event-title {
+            color: #1a237e;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #5c6bc0;
+            padding-bottom: 10px;
+        }
+        
+        .event-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .event-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .event-image {
+            flex: 0 0 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .placeholder {
+            text-align: center;
+            color: #888;
+            font-size: 1.2rem;
+            padding: 50px 20px;
+        }
+        
+        .source-info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .event-content {
+                flex-direction: column;
+            }
+            
+            .event-image {
+                flex: 1;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>中法关系60年大事记</h1>
+            <div class="subtitle">1964-2024 · 一甲子的友谊与合作</div>
+            <p class="intro">自1964年建交以来，中法关系走过了60年的光辉历程。两国在政治、经济、文化等领域的交流合作不断深化，为世界和平与发展作出了重要贡献。本时间轴展示了中法关系发展中的关键节点。</p >
+        </header>
+        
+        <div class="timeline-container">
+            <div class="timeline-wrapper">
+                <div id="timeline-chart"></div>
+            </div>
+            
+            <div class="details-panel">
+                <div class="placeholder">请点击时间轴上的事件节点查看详细信息</div>
+            </div>
+        </div>
+        
+        <div class="source-info">
+            <p><strong>数据来源：</strong>中国外交部网站、新华社、人民日报、法国外交部档案馆等官方机构发布的关于中法关系的通稿、白皮书；维基百科、百度百科等平台整理的"中法关系"词条下的重大事件。</p >
+        </div>
+        
+        <footer>
+            <p>© 2024 中法关系60年大事记 | 数据可视化项目</p >
+        </footer>
+    </div>
+
+    <script>
+        // 初始化ECharts实例
+        const chartDom = document.getElementById('timeline-chart');
+        const myChart = echarts.init(chartDom);
+        
+        // 时间轴数据
+        const timelineData = [
+            {
+                year: '1964',
+                title: '中法建交',
+                description: '1964年1月27日，中法两国政府发表联合公报，宣布建立大使级外交关系。法国成为第一个与新中国正式建交的西方大国，打破了冷战时期的外交僵局，被誉为"外交核爆炸"。',
+                image: 'https://via.placeholder.com/300x200/5c6bc0/ffffff?text=1964+中法建交'
+            },
+            {
+                year: '1973',
+                title: '法国总统蓬皮杜访华',
+                description: '1973年9月，法国总统乔治·蓬皮杜对中国进行国事访问，成为西欧国家首位访华的元首。此次访问进一步巩固了中法关系，推动了两国在经贸、科技等领域的合作。',
+                image: 'https://via.placeholder.com/300x200/3949ab/ffffff?text=1973+蓬皮杜访华'
+            },
+            {
+                year: '1997',
+                title: '建立全面伙伴关系',
+                description: '1997年5月，中国国家主席江泽民与法国总统希拉克签署联合声明，决定建立面向21世纪的全面伙伴关系。这标志着中法关系进入新的发展阶段，两国合作领域进一步扩大。',
+                image: 'https://via.placeholder.com/300x200/1e88e5/ffffff?text=1997+全面伙伴关系'
+            },
+            {
+                year: '2003',
+                title: '中法文化年开幕',
+                description: '2003年10月至2004年7月，中国在法国举办文化年；2004年10月至2005年7月，法国在中国举办文化年。这是中法两国历史上规模最大的文化交流活动，增进了两国人民的相互了解和友谊。',
+                image: 'https://via.placeholder.com/300x200/43a047/ffffff?text=2003-2005+中法文化年'
+            },
+            {
+                year: '2014',
+                title: '建交50周年',
+                description: '2014年，中法两国举行了一系列庆祝建交50周年的活动。中国国家主席习近平对法国进行国事访问，双方发表了《中法关系中长期规划》，为未来合作指明了方向。',
+                image: 'https://via.placeholder.com/300x200/7b1fa2/ffffff?text=2014+建交50周年'
+            },
+            {
+                year: '2019',
+                title: '法国总统马克龙访华',
+                description: '2019年11月，法国总统马克龙对中国进行国事访问，并出席第二届中国国际进口博览会。双方签署了多项合作协议，涉及航空航天、核能、农业等领域。',
+                image: 'https://via.placeholder.com/300x200/e53935/ffffff?text=2019+马克龙访华'
+            },
+            {
+                year: '2024',
+                title: '建交60周年',
+                description: '2024年，中法迎来建交60周年。双方举办了一系列庆祝活动，包括文化交流、经贸合作论坛等，进一步深化了两国全面战略伙伴关系，为未来合作开辟新前景。',
+                image: 'https://via.placeholder.com/300x200/f57c00/ffffff?text=2024+建交60周年'
+            }
+        ];
+        
+        // 准备ECharts时间轴数据
+        const years = timelineData.map(item => item.year);
+        const data = timelineData.map((item, index) => {
+            return {
+                name: item.year,
+                value: [index, 0, item.title],
+                itemStyle: {
+                    color: index === 0 ? '#e53935' : (index === timelineData.length - 1 ? '#43a047' : '#1e88e5')
+                }
+            };
+        });
+        
+        // ECharts配置
+        const option = {
+            tooltip: {
+                trigger: 'item',
+                formatter: function(params) {
+                    return `${params.data.value[2]} (${params.name})`;
+                }
+            },
+            grid: {
+                left: '5%',
+                right: '5%',
+                bottom: '15%',
+                top: '5%'
+            },
+            xAxis: {
+                type: 'category',
+                data: years,
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                },
+                axisLabel: {
+                    fontSize: 14,
+                    fontWeight: 'bold'
+                }
+            },
+            yAxis: {
+                type: 'value',
+                show: false
+            },
+            series: [
+                {
+                    type: 'line',
+                    symbol: 'circle',
+                    symbolSize: 20,
+                    lineStyle: {
+                        color: '#5c6bc0',
+                        width: 3
+                    },
+                    itemStyle: {
+                        color: '#fff',
+                        borderColor: '#5c6bc0',
+                        borderWidth: 2
+                    },
+                    data: data,
+                    label: {
+                        show: true,
+                        position: 'top',
+                        formatter: '{b}',
+                        fontSize: 14,
+                        fontWeight: 'bold',
+                        color: '#1a237e'
+                    }
+                }
+            ]
+        };
+        
+        // 渲染图表
+        myChart.setOption(option);
+        
+        // 点击事件处理
+        myChart.on('click', function(params) {
+            if (params.componentType === 'series' && params.seriesType === 'line') {
+                const index = params.dataIndex;
+                const eventData = timelineData[index];
+                
+                // 更新详细信息面板
+                const detailsPanel = document.querySelector('.details-panel');
+                detailsPanel.innerHTML = `
+                    <div class="event-title">${eventData.year}年：${eventData.title}</div>
+                    <div class="event-content">
+                        <div class="event-text">
+                            <p>${eventData.description}</p >
+                        </div>
+                        <div class="event-image">
+                            < img src="${eventData.image}" alt="${eventData.title}">
+                        </div>
+                    </div>
+                `;
+                
+                // 滚动到详细信息面板
+                detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+        
+        // 窗口大小变化时重新调整图表大小
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
